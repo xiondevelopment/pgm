@@ -1,0 +1,221 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>PGM • Payment review</title><style>
+*{box-sizing:border-box}body{margin:0;background:#090609;color:#fff7fc;font:15px/1.45 system-ui,sans-serif}main{max-width:460px;margin:4vh auto;background:#150f15;border-radius:26px;overflow:hidden;box-shadow:0 20px 60px #0009}header{background:radial-gradient(circle at 110% -30%,#8b124d,transparent 65%),#100910;color:white;padding:24px;position:relative;overflow:hidden}header:after{content:"";position:absolute;top:-105px;right:-103px;width:220px;height:220px;border-radius:50%;border:1px solid #ffffff38;box-shadow:0 0 0 16px #ffffff0d,0 0 0 32px #ffffff0d,0 0 0 48px #ffffff0d}strong{font:bold italic 31px Arial;letter-spacing:-2px;color:#ff63ad}small{font-size:11px;letter-spacing:1.6px;font-weight:700}header small{margin-left:15px}nav{display:flex;gap:8px;margin-top:22px}nav span{flex:1;border-top:3px solid #ffffff35;padding-top:8px;color:#ccbac5;font-size:13px}.on{color:#ff63ad;border-color:currentColor}section{padding:24px}h1{font-size:26px;letter-spacing:-.9px;margin:0}p{color:#d3bfcb;margin:6px 0 16px;font-size:14px}label{display:block;font-weight:600;margin:14px 0;font-size:14px}input,textarea{display:block;width:100%;border:1px solid #624456;border-radius:12px;font:16px system-ui;padding:13px;margin-top:6px;background:#211820;color:inherit;outline-color:#ff50a3}button,.btn{cursor:pointer;display:block;width:100%;border:none;text-align:center;padding:15px 8px;background:linear-gradient(105deg,#ff3394,#ff69b8);color:#200516;border-radius:13px;font:bold 16px system-ui;text-decoration:none;margin-top:12px}.alt{background:#362332;color:#ffd9ed}.row{display:flex;gap:12px;align-items:center;justify-content:space-between}.box{background:#321326;border-radius:14px;padding:14px;margin:20px 0;color:#ff9bcd}.center{text-align:center}canvas{width:min(100%,264px);display:block;margin:auto;image-rendering:pixelated}b{font-variant-numeric:tabular-nums}textarea{font-size:14px;resize:vertical}a{color:#ff71bb}#code{display:block;font:bold 20px monospace;margin:8px 0}button:disabled{opacity:.45}@media(max-width:500px){main{margin:auto;border-radius:0;min-height:100dvh}section,header{padding:20px}}
+
+:root{color-scheme:dark;accent-color:#ff409c}
+header img{box-shadow:0 0 0 1px #ff3997,0 0 18px #ff168244}
+header small{color:#ff9bcd}
+header{border-bottom:1px solid #492039}
+.box{box-shadow:inset 0 0 0 1px #722047}
+input::placeholder,textarea::placeholder{color:#bca7b4}
+:is(input,textarea,button,a):focus-visible{outline:2px solid #ff80c2;outline-offset:2px}
+button:hover,.btn:hover{filter:brightness(1.09)}
+canvas{background:white;border-radius:12px;margin-bottom:16px}
+#code,h1{color:white}
+@media(min-width:501px){body{background:radial-gradient(ellipse at 50% 15%,#390f27,transparent 68%),#090609}main{border:1px solid #55223c}}
+</style>
+<style>
+[hidden]{display:none!important}main{max-width:640px}header{padding:22px}header:after{pointer-events:none}h1{font-size:26px}section{padding:18px}
+.bar,.filters{display:flex;gap:8px;align-items:center;justify-content:space-between}.bar button,.filters button{width:auto;margin:0;font-size:14px;padding:10px 13px}
+.filters{flex-wrap:wrap;justify-content:start;margin:14px 0}.filters button{padding:9px 11px;border-radius:25px;font-size:13px}
+article{border:1px solid #4a3142;background:#211720;border-radius:16px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+article strong{font:700 17px system-ui;color:white;letter-spacing:0}article p{font-size:13px;margin:6px 0}
+article span{font-size:12px;font-weight:700;display:inline-block;color:#ffd298}article[data-state=verified] span{color:#8cf6c9}
+article button{margin:6px 0 0;font-size:14px;padding:11px}
+#result{margin:14px 0;overflow-wrap:anywhere}#selected{overflow-wrap:anywhere}
+#selected h2{font-size:21px;margin:0}#selected code{display:block;margin:10px 0}summary{cursor:pointer;color:#ff9fcf;padding:14px 0}button:disabled{opacity:.55}
+</style>
+<style>
+:root{color-scheme:dark;--line:#38323f;--pink:#ff85ba;--dim:#c6c1cd}
+body{background:radial-gradient(ellipse at 50% 0%,#352031,transparent 58%),#09090e;color:#fcfaff;margin:0;font:15px/1.46 system-ui,sans-serif}
+main{background:linear-gradient(155deg,#231925,#121117 230px);box-shadow:0 20px 70px #0007;border:1px solid #3b303e;overflow:hidden}
+button,.btn{border-radius:14px;transition:background .15s,box-shadow .15s}button:not(.alt,.link,.mini,.tab),.btn:not(.alt){background:linear-gradient(105deg,#ff68a6,#ff99c2);color:#23091a;box-shadow:0 4px 16px #ff408318}
+button:disabled{opacity:.65;cursor:wait}
+.alt,.mini{background:#282531;border:1px solid #433d4c;color:#f8f4fa}
+input,textarea{background:#1d1c24;border:1px solid #494353;border-radius:12px;min-width:0;color:#fff;font-size:16px}
+input:focus,textarea:focus{border-color:#ff80b6;outline:none;box-shadow:0 0 0 3px #ff79b322}
+.tabs{display:flex;gap:4px;padding:4px;border:1px solid #393440;border-radius:15px;background:#0e0d13;margin:18px 0}
+.tabs .tab{width:50%;background:transparent;padding:12px 3px;font:650 14px/1.25 system-ui;color:#bdb6c7;border:0;border-radius:11px;margin:0}
+.tabs .tab[aria-pressed=true]{background:#382633;color:#ffb1d2;box-shadow:inset 0 0 0 1px #75405e}
+h1{font-size:25px;letter-spacing:-.7px}
+summary{line-height:1.45}
+[hidden]{display:none!important}
+@media(max-width:480px){main{border:0;margin:0;border-radius:0;min-height:100dvh}}
+
+header{padding:22px 20px 16px;background:none}header:after{display:none}header small{color:var(--pink);font-size:12px}h1{margin:5px 0 0}
+main{max-width:620px}section{padding:0 20px 22px}.tabs{margin:0 0 20px}
+#login{padding:15px;border-radius:18px;background:#1b1922;border:1px solid var(--line)}
+#login label{margin:0}#login p{margin:0 0 14px;color:var(--dim)}
+.bar{gap:6px}#count{margin-right:auto}
+#tgBox{padding:16px;border-radius:16px;background:#191a25;border:1px solid #39384b;margin-top:16px}
+#tgBox h2{font-size:19px;margin:0 0 8px;color:#9edaff}
+#tgNote{overflow-wrap:anywhere}#command{padding:12px;color:#cbe4ff;border-radius:10px;background:#10111a}
+#manualGroup{margin-top:12px}#manualGroup summary{font-size:14px}
+#tgBox #choose{background:#1268a8!important}
+.filters{gap:6px}.filters button{font-size:12px;border:1px solid #453b4d;min-height:40px}
+article{border-color:#393644;background:#1e1c25}
+article span{padding:4px 8px;background:#352b23;border-radius:9px;flex:none}
+article[data-state=verified] span{background:#163328}
+article[data-state=registered] span{background:#302c45;color:#d1c5ff}
+article[data-state=unverified] span{background:#402335;color:#ffaeca}
+#result:empty{display:none}#result{color:#ffd4e6}#result:not(:empty){border:1px solid #5a3146;padding:12px;border-radius:12px}
+#browse>details{margin-top:12px}
+@media(max-width:390px){section{padding:0 14px 20px}header{padding:18px 14px}article{padding:12px}.tabs .tab{font-size:13px}}
+</style><main><header><small>PGM • ADMIN</small><h1 id=heading>Staff registrations</h1></header>
+<section>
+<div class=tabs><button class=tab aria-pressed=true id=staffTab>Registrations</button><button class=tab aria-pressed=false id=groupTab>Telegram group</button></div>
+<form id=login><p id=loginHint>Sign in to review payments and check registrations.</p><label>Private admin key<input type=password id=key autocomplete=current-password required></label>
+<button>Fetch all registrations</button></form>
+<div id=panel hidden>
+<div class=bar><b id=count></b><button class=alt id=reload>Refresh</button><button class=alt id=exit>Log out</button></div>
+<div id=tgBox hidden><h2>PGM Onboard</h2>
+<p id=tgNote>Link the private PGM Onboard group. Never paste an admin key or bot token in Telegram.</p>
+<a hidden id=choose target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;border-radius:12px;padding:14px;background:#258bd0;color:white;text-decoration:none;font-weight:700;margin-bottom:12px">1. Choose group in Telegram</a>
+<details hidden id=manualGroup><summary>Bot already in the group? Send a command</summary>
+<code id=command style="overflow-wrap:anywhere;display:block;user-select:all"></code>
+<button class=alt hidden id=copyCommand>Copy group command</button></details>
+<button id=connect>Check bot connection</button>
+<button hidden id=unlink class=alt>Disconnect group</button></div>
+<div id=browse>
+<input id=search type=search placeholder="Search name, last 4 digits or ID" aria-label="Search registrations" style="margin-top:15px">
+<div class=filters></div>
+<details><summary>Review an older ID manually</summary><form id=manual><input id=ref placeholder="PGM-…" aria-label="Old registration ID" required><button class=alt>Open payment</button></form></details>
+<div id=rows></div>
+</div>
+<div hidden id=selected>
+<button class=alt id=back>← All registrations</button>
+<div class=box><h2 id=name></h2><p id=info></p><code id=chosen></code><b id=status></b></div>
+<div id=actions><p>Check your bank for a matching ₹300 credit. Confirm the UTR hasn’t been used before. Verification is final.</p>
+<button id=yes>Verify ₹300 payment</button><button class=alt id=no>Mark as not verified</button></div>
+</div></div>
+<p role=status id=result></p>
+</section></main>
+<script>
+const $=s=>document.querySelector(s), labels={all:'All',pending:'Needs review',registered:'Registered',verified:'Verified',unverified:'Not verified'}
+let rows=[],key='',filter='all',selected=null,loading=false,generation=0,timeout
+const output=t=>$('#result').textContent=t
+function logout(){generation++;key='';rows=[];selected=null;location.replace(location.pathname)}
+function resetTimer(){clearTimeout(timeout);if(key)timeout=setTimeout(logout,15*60*1000)}
+document.addEventListener('pointerdown',resetTimer);document.addEventListener('keydown',resetTimer)
+async function api(action,extra={}){
+ const r=await fetch('/.netlify/functions/review',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify({action,...extra}),signal:AbortSignal.timeout(25000)})
+ const data=await r.json()
+ if(!r.ok)throw new Error(({denied:'Check your admin key.',invalid:'Check the registration ID.',setup:'Admin key unavailable.',short:'Admin key too short.',refresh:'Payment updated. Refresh before continuing.','already verified':'Already verified. Refresh the list.'})[data.state]||'Could not connect. Try again.')
+ return data
+}
+function node(tag,t){const el=document.createElement(tag);el.textContent=t;return el}
+const identity=r=>r.name||'Earlier review'
+const info=r=>[r.digits?'WhatsApp •••• '+r.digits:'',r.at?new Date(r.at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':''].filter(Boolean).join(' · ')
+function draw(){
+ $('#count').textContent=rows.length+' total'
+ const filters=$('.filters');filters.replaceChildren()
+ for(const [value,text] of Object.entries(labels)){
+  const btn=node('button',text+' '+rows.filter(r=>value==='all'||r.state===value).length)
+  btn.className=filter===value?'':'alt';btn.onclick=()=>{filter=value;draw()};filters.append(btn)
+ }
+ const q=$('#search').value.trim().toLowerCase(),out=$('#rows');out.replaceChildren()
+ for(const r of rows){
+  if(filter!=='all'&&filter!==r.state||![r.id,r.name,r.digits].join(' ').toLowerCase().includes(q))continue
+  const item=node('article','');item.dataset.state=r.state
+  const line=node('div','');line.className='bar';line.append(node('strong',identity(r)),node('span',labels[r.state]))
+  const btn=node('button',r.state==='verified'?'View details':'Review payment');btn.className=r.state==='pending'?'':'alt'
+  btn.onclick=()=>openRow(r)
+  item.append(line,node('p',info(r)+' · …'+r.id.slice(-8)),btn);out.append(item)
+ }
+ if(!out.childElementCount)out.append(node('p',rows.length?'No matching registrations.':'No registrations yet.'))
+}
+function openRow(r){
+ selected=r;$('#browse').hidden=true;$('#selected').hidden=false;output('')
+ $('#name').textContent=identity(r);$('#info').textContent=info(r);$('#chosen').textContent=r.id;$('#status').textContent=labels[r.state]
+ $('#actions').hidden=r.state==='verified';$('#no').hidden=r.state==='unverified';scrollTo(0,0)
+}
+function back(){selected=null;$('#browse').hidden=false;$('#selected').hidden=true;draw();output('')}
+async function load(){
+ if(loading)return
+ const seq=++generation;loading=true;$('#login button').disabled=$('#reload').disabled=true
+ try{
+  const list=[];let after
+  do{
+   output('Fetching registrations… '+list.length)
+   const batch=await api('list',{after});if(seq!==generation)return
+   list.push(...batch.rows);after=batch.next
+  }while(after)
+  rows=list.sort((a,b)=>(b.at||'').localeCompare(a.at||''))
+  $('#login').hidden=true;$('#key').value='';$('#panel').hidden=false;back();resetTimer()
+ }catch(e){output(e.message);if(!$('#login').hidden)key=''}
+ finally{loading=false;$('#login button').disabled=$('#reload').disabled=false}
+}
+
+$('#manual').onsubmit=async e=>{e.preventDefault();const id=$('#ref').value.trim().toUpperCase();try{const {state}=await api('status',{id});openRow(rows.find(r=>r.id===id)||{id,state})}catch(e){output(e.message)}}
+async function decide(action){
+ const r=selected
+ if(!r||loading||!confirm((action==='verified'?'Confirm a unique ₹300 credit for ':'Mark payment not verified for ')+identity(r)+' (…'+r.id.slice(-8)+')?'))return
+ loading=true;$('#back').disabled=$('#yes').disabled=$('#no').disabled=$('#reload').disabled=true
+ try{
+  const {state,dm,group}=await api(action,{id:r.id});r.state=state
+  if(!rows.includes(r))rows.unshift(r)
+  openRow(r);output('Saved. The user can see this decision. Telegram DM: '+(dm||'off')+' • Group: '+(group||'off'))
+ }catch(e){output(e.message)}
+ finally{loading=false;$('#back').disabled=$('#yes').disabled=$('#no').disabled=$('#reload').disabled=false}
+}
+$('#search').oninput=draw;$('#reload').onclick=()=>groupMode?connect('telegram'):load();$('#back').onclick=back;$('#exit').onclick=logout
+$('#yes').onclick=()=>decide('verified');$('#no').onclick=()=>decide('unverified')
+window.addEventListener('pageshow',e=>{if(e.persisted)logout()})
+let next='telegram'
+async function connect(action){
+ const btn=$('#connect'),note=$('#tgNote');if(btn.disabled)return;
+ btn.disabled=true;note.textContent='Checking Telegram…'
+ try{
+  const {state,username,command}=await api(action)
+  if(!groupMode)return
+  $('#login').hidden=true;$('#key').value='';$('#panel').hidden=false;$('#tgBox').hidden=false;resetTimer();output('')
+  const messages={
+   noBot:'Save TELEGRAM_BOT_TOKEN as a Netlify secret and redeploy.',
+   invalidBot:'Telegram could not verify the bot. Check its token in Netlify.',
+   ready:'Choose your private PGM Onboard group in Telegram. Confirm adding the bot, then return here and tap Connect group within 15 minutes.',
+   waiting:'No matching command yet. Copy the command below and send it in the private PGM Onboard group, then tap Connect group again.',
+   connected:'Your private group is linked for registration alerts.',
+   wrongGroup:'Check that PGM Onboard is private and has the correct group ID.',
+   disconnected:'Group alerts disconnected.',
+   webhook:'This bot already has a webhook or is unavailable. Configure TELEGRAM_GROUP_ID in Netlify to connect directly.',
+   configured:'Remove TELEGRAM_GROUP_ID in Netlify and redeploy to disconnect.'
+  }
+  note.textContent=(username?'@'+username+' • ':'')+(messages[state]||'Try again shortly.')
+  $('#choose').hidden=$('#manualGroup').hidden=!command
+  $('#manualGroup').open=state==='waiting'
+  if(command)$('#choose').href='https://t.me/'+username+'?startgroup='+encodeURIComponent(command.split(' ')[1])
+  else $('#choose').removeAttribute('href')
+  $('#command').textContent=command||''
+  $('#copyCommand').hidden=!command;$('#copyCommand').textContent='Copy group command'
+  $('#unlink').hidden=state!=='connected'
+  next=command?'pair':'telegram';btn.textContent=command?'2. Connect group':'Check connection'
+ }catch(e){note.textContent=e.message;if(!$('#login').hidden){key='';output(e.message)}}
+ finally{btn.disabled=false}
+}
+$('#connect').onclick=()=>connect(next)
+$('#copyCommand').onclick=async()=>{try{await navigator.clipboard.writeText($('#command').textContent);$('#copyCommand').textContent='Copied'}catch{$('#copyCommand').textContent='Select the command to copy'}}
+$('#unlink').onclick=()=>{if(confirm('Stop PGM Onboard alerts?'))connect('disconnect')}
+let groupMode=false
+async function switchPage(group){
+ if(loading||$('#connect').disabled)return
+ groupMode=group;output('')
+ $('#staffTab').setAttribute('aria-pressed',String(!group))
+ $('#groupTab').setAttribute('aria-pressed',String(group))
+ $('#heading').textContent=group?'Telegram alerts':'Staff registrations'
+ $('#loginHint').textContent=group?'Use your admin key to connect your private PGM Onboard group.':'Sign in to review payments and check registrations.'
+ $('#login button').textContent=group?'Set up Telegram group':'Fetch all registrations'
+ $('#selected').hidden=true;$('#tgBox').hidden=!group;$('#browse').hidden=group
+ $('#count').textContent=group?'Group setup':rows.length+' total'
+ if(!$('#login').hidden)return
+ if(group)await connect('telegram');else await load()
+}
+$('#staffTab').onclick=()=>switchPage(false)
+$('#groupTab').onclick=()=>switchPage(true)
+$('#login').onsubmit=async e=>{
+ e.preventDefault();key=$('#key').value
+ if(!groupMode)return load()
+ $('#login button').disabled=true;output('Checking Telegram…')
+ try{await connect('telegram')}finally{$('#login button').disabled=false}
+}
+switchPage(location.hash==='#telegram')
+if(/^#[0-9A-F]{8}$/.test(location.hash))$('#search').value=location.hash.slice(1)
+</script></html>
